@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>iPhone-Style Enhancer — Photos </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="card header-card">
+      <div class="title-row">
+        <div class="logo">📷</div>
+        <div>
+          <h1>iPhone-Style Photo Enhancer</h1>
+          <p class="subtitle">Warm tones · skin smoothing · clarity — fully frontend</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="card controls-card">
+      <div class="controls-top">
+        <input id="fileInput" type="file" accept="image/,video/">
+        <div class="btn-row">
+          <button id="enhanceBtn" class="btn primary" disabled>Enhance</button>
+          <button id="undoBtn" class="btn" disabled>Undo</button>
+          <button id="downloadImageBtn" class="btn" disabled>Download Image</button>
+          <button id="exportVideoBtn" class="btn" disabled>Export Video</button>
+        </div>
+      </div>
+
+      <div class="sliders">
+        <label>Warmth <input id="warmth" type="range" min="-30" max="30" value="8"><span id="warmthVal">8</span></label>
+        <label>Vibrance <input id="vibrance" type="range" min="0" max="100" value="22"><span id="vibranceVal">22</span></label>
+        <label>Skin Smooth <input id="skinAmt" type="range" min="0" max="100" value="32"><span id="skinAmtVal">32</span></label>
+        <label>Smooth Radius <input id="skinRad" type="range" min="1" max="12" value="6"><span id="skinRadVal">6</span></label>
+        <label>Sharpen <input id="sharpen" type="range" min="0" max="100" value="28"><span id="sharpenVal">28</span></label>
+      </div>
+
+      
+
+    <section class="card preview-card">
+      <div id="previewWrapper">
+        <!-- before layer -->
+        <div id="before" class="layer">
+          <!-- image or video inserted here -->
+        </div>
+        <!-- after layer (enhanced) -->
+        <div id="after" class="layer overlay">
+          <!-- enhanced canvas or video inserted here -->
+        </div>
+
+        <input id="compareSlider" class="compare-slider" type="range" min="0" max="100" value="50" aria-label="Before/After">
+      </div>
+
+      <div id="progress" class="progress" hidden>
+        <div id="progressText">Processing...</div>
+      </div>
+    </section>
+
+    <footer class="card footer-card">
+      <small>Made with frontend-only processing — results approximate iPhone look.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
